@@ -6,6 +6,27 @@
 (function () {
   'use strict';
 
+  // 0. Hydrate Editable Site Content from js/site-content.js
+  if (window.GICS_CONTENT && typeof window.GICS_CONTENT === 'object') {
+    const content = window.GICS_CONTENT;
+    document.querySelectorAll('[data-content]').forEach((el) => {
+      const key = el.getAttribute('data-content');
+      if (key && typeof content[key] === 'string' && content[key].trim() !== '') {
+        el.textContent = content[key];
+      }
+    });
+    document.querySelectorAll('[data-href]').forEach((el) => {
+      const key = el.getAttribute('data-href');
+      if (key && typeof content[key] === 'string' && content[key].trim() !== '') {
+        let val = content[key].trim();
+        if (key === 'contactEmail' && !val.startsWith('mailto:')) {
+          val = 'mailto:' + val;
+        }
+        el.setAttribute('href', val);
+      }
+    });
+  }
+
   // 1. Mobile Navigation Toggle
   const navToggle = document.querySelector('.nav-toggle');
   const navLinks = document.querySelector('.nav-links');

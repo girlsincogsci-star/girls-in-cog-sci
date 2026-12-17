@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Resources &amp; Opportunities — Girls in Cog Sci</title>
-  <meta name="description" content="Explore cognitive science opportunities: research postings, internships, and scholarship opportunities." />
+  <meta name="description" content="Explore curated cognitive science opportunities: research postings, internships, scholarships, events, and starter guides." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -60,9 +60,9 @@
         <div class="glass-panel">
           <div class="page-title-block" style="padding-top: 0;">
             <span class="eyebrow">Opportunities &amp; Resources</span>
-            <h1> Opportunities</h1>
-            <p>
-              Find postings in regards to research labs, internships, scholarships, events, and resources regarding cognitive science.
+            <h1>Explore Opportunities</h1>
+            <p data-content="resourcesIntro">
+              Curated postings and links to research labs, internships, scholarships, events, and cognitive science guides.
             </p>
           </div>
 
@@ -108,12 +108,11 @@
         <div class="glass-panel cta-banner reveal">
           <span class="eyebrow">Share With the Community</span>
           <h2>Have an opportunity or resource to list?</h2>
-          <!-- EDITABLE PLACEHOLDER: Link this button to your Google Form, Airtable form, or email -->
-          <p>
-            [Placeholder] Know of an internship, research lab opening, scholarship, or cognitive science event? Link your submission form or email below so visitors can share postings with your community.
+          <p data-content="resourcesSubmitBody">
+            [Placeholder] Know of an internship, research lab opening, scholarship, or cognitive science event? Send it our way so we can share it with the community.
           </p>
           <div class="cta-actions">
-            <a href="mailto:hello@girlsincogsci.org?subject=Opportunity%20Submission%20for%20Girls%20in%20Cog%20Sci" class="btn btn-primary">
+            <a href="mailto:hello@girlsincogsci.org?subject=Opportunity%20Submission%20for%20Girls%20in%20Cog%20Sci" data-href="resourcesSubmitUrl" class="btn btn-primary">
               ✦ Submit an Opportunity
             </a>
             <a href="about.html" class="btn btn-secondary">About Girls in Cog Sci</a>
@@ -129,7 +128,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <img src="assets/brand-logo-transparent.png" alt="Girls in Cog Sci" />
-          <p>
+          <p data-content="footerBio">
             [Placeholder] Empowering girls and young women to explore cognitive science, neuroscience, psychology, and the future of the mind.
           </p>
         </div>
@@ -144,22 +143,23 @@
         </div>
 
         <div class="footer-col">
-          <h4>Connect (Edit Links)</h4>
+          <h4>Connect</h4>
           <ul>
-            <li><a href="mailto:hello@girlsincogsci.org">hello@girlsincogsci.org</a></li>
-            <li><a href="#">Instagram (Add Link)</a></li>
-            <li><a href="#">LinkedIn (Add Link)</a></li>
+            <li><a href="mailto:hello@girlsincogsci.org" data-href="contactEmail" data-content="contactEmail">hello@girlsincogsci.org</a></li>
+            <li><a href="#" data-href="instagramUrl" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="#" data-href="linkedinUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span>&copy; Girls in Cog Sci. All rights reserved.</span>
-        <span>Crafted with lavender, mint &amp; curiosity.</span>
+        <span><a href="admin.html" style="opacity: 0.65;">Owner Admin</a></span>
       </div>
     </div>
   </footer>
 
+  <script src="js/site-content.js"></script>
   <script src="js/butterfly-canvas.js"></script>
   <script src="js/opportunities.js"></script>
   <script src="js/main.js"></script>

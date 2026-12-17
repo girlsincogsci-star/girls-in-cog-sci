@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Girls in Cog Sci — Explore Opportunities in Cog Sci</title>
-  <meta name="description" content="Girls in Cog Sci is a community empowering girls and young women in college to explore cognitive science, neuroscience, psychology, AI, and the mind." />
+  <title>Girls in Cog Sci — Where Curious Minds Take Flight</title>
+  <meta name="description" content="Girls in Cog Sci is a community empowering girls and young women to explore cognitive science, neuroscience, psychology, AI, and the mind." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -71,10 +71,10 @@
           <img class="hero-brand-logo" src="assets/brand-logo-transparent.png" alt="Girls in Cog Sci" />
         </div>
         <h1 class="sr-only">Girls in Cog Sci</h1>
-        <p class="hero-tagline">Where curious minds take flight.</p>
-        <!-- EDITABLE PLACEHOLDER -->
-        <p class="hero-lead">
-          We're a student-led community empowering girls and young women in college to explore cognitive science, neuroscience, psychology, linguistics, and AI. By providng opportunities and resources to help reduce the friction of entry into the field. 
+        <p class="hero-tagline" data-content="homeTagline">Where curious minds take flight.</p>
+        <!-- Editable via Admin Dashboard (admin.html) -->
+        <p class="hero-lead" data-content="homeHeroLead">
+          [Placeholder] A student-led community empowering girls and young women to explore cognitive science, neuroscience, psychology, linguistics, and AI.
         </p>
         <div class="hero-actions">
           <a href="resources.html" class="btn btn-primary">
@@ -93,9 +93,9 @@
         <div class="glass-panel reveal">
           <div class="section-header centered">
             <span class="eyebrow">The Butterfly Effect of Mind</span>
-            <h2>Making small changes that compount to create impact.</h2>
+            <h2>One curious mind, many pathways</h2>
             <p>
-              Cognitive science is a field that combines the brain, behavior, language, and intelligent technology into one interdisciplinary study.
+              Cognitive science connects the brain, behavior, language, and intelligent technology into one interdisciplinary world.
             </p>
           </div>
 
@@ -132,6 +132,9 @@
           <div class="section-header centered">
             <span class="eyebrow">What We Do</span>
             <h2>Inside Girls in Cog Sci</h2>
+            <p data-content="homeWhatWeDoIntro">
+              [Placeholder] Edit these highlights with your favorite initiatives, workshops, and community programs.
+            </p>
           </div>
 
           <div class="grid-3">
@@ -143,9 +146,9 @@
                   <line x1="12" y1="2" x2="12" y2="22"></line>
                 </svg>
               </div>
-              <h3>Resources<h3>
-              <p>
-                Providing courses that connect with researchers, grad students, and mentors in cognitive science to aid students in their learning. 
+              <h3 data-content="homeCard1Title">Workshops &amp; Talks</h3>
+              <p data-content="homeCard1Body">
+                [Placeholder] Hosting beginner-friendly talks, lab spotlights, and interactive sessions with researchers, grad students, and mentors in cognitive science.
               </p>
             </article>
 
@@ -158,9 +161,9 @@
                   <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                 </svg>
               </div>
-              <h3>Community &amp; Mentorship</h3>
-              <p>
-                Building a supportive network where students ask questions, explore majors, and connect with peers who share their passion for cognitive science.
+              <h3 data-content="homeCard2Title">Community &amp; Mentorship</h3>
+              <p data-content="homeCard2Body">
+                [Placeholder] Building a supportive network where students ask questions, explore majors, and connect with peers who share their fascination with the mind.
               </p>
             </article>
 
@@ -171,9 +174,9 @@
                   <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
                 </svg>
               </div>
-              <h3>Opportunities</h3>
-              <p>
-                Find research postings, internships, and scholarship opportunities that provide you with experience in cognitive science. 
+              <h3 data-content="homeCard3Title">Curated Opportunities</h3>
+              <p data-content="homeCard3Body">
+                [Placeholder] Gathering research postings, internships, scholarships, and starter guides in one glowing resource board so opportunities are easy to find.
               </p>
             </article>
           </div>
@@ -215,8 +218,8 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <img src="assets/brand-logo-transparent.png" alt="Girls in Cog Sci" />
-          <p>
-            Empowering girls and young women in college to explore cognitive science, neuroscience, psychology, and the future of the mind.
+          <p data-content="footerBio">
+            [Placeholder] Empowering girls and young women to explore cognitive science, neuroscience, psychology, and the future of the mind.
           </p>
         </div>
 
@@ -232,18 +235,21 @@
         <div class="footer-col">
           <h4>Connect</h4>
           <ul>
-            <li><a href="mailto:girlsincogsci@gmail.com">girlsincogsci@gmail.com</a></li>
-            <li><a href="#">Instagram @girlsincogsci</a></li>
+            <li><a href="mailto:hello@girlsincogsci.org" data-href="contactEmail" data-content="contactEmail">hello@girlsincogsci.org</a></li>
+            <li><a href="#" data-href="instagramUrl" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="#" data-href="linkedinUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span>&copy; Girls in Cog Sci. All rights reserved.</span>
+        <span><a href="admin.html" style="opacity: 0.65;">Owner Admin</a></span>
       </div>
     </div>
   </footer>
 
+  <script src="js/site-content.js"></script>
   <script src="js/butterfly-canvas.js"></script>
   <script src="js/opportunities.js"></script>
   <script src="js/main.js"></script>
