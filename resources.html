@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resources &amp; Opportunities — Girls in Cog Sci</title>
+  <meta name="description" content="Explore curated cognitive science opportunities: research postings, internships, scholarships, events, and starter guides." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Living Atmospheric Aura Backdrop + Grain + Interactive Butterfly & Brain Canvas -->
+  <div class="aura-backdrop" aria-hidden="true">
+    <div class="aura-orb aura-orb-1"></div>
+    <div class="aura-orb aura-orb-2"></div>
+    <div class="aura-orb aura-orb-3"></div>
+  </div>
+  <svg class="corner-brain-glow corner-brain-bottom-right" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+    <path d="M118 42 C78 36, 46 66, 48 106 C32 122, 36 156, 58 170 C64 196, 94 206, 118 194 Z" stroke="#780abd" stroke-width="2.2" fill="rgba(255,255,255,0.35)"/>
+    <path d="M122 42 C162 36, 194 66, 192 106 C208 122, 204 156, 182 170 C176 196, 146 206, 122 194 Z" stroke="#780abd" stroke-width="2.2" fill="rgba(233,255,241,0.35)"/>
+  </svg>
+  <canvas id="butterfly-canvas" aria-hidden="true"></canvas>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="index.html" aria-label="Girls in Cog Sci Home">
+        <img src="assets/brand-logo-transparent.png" alt="Girls in Cog Sci" />
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="resources.html" class="active">Resources</a></li>
+          <li><a href="resources.html#opportunities" class="nav-cta">Opportunities →</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Opportunities Board Panel -->
+    <section class="section" id="opportunities">
+      <div class="container">
+        <div class="glass-panel">
+          <div class="page-title-block" style="padding-top: 0;">
+            <span class="eyebrow">Opportunities &amp; Resources</span>
+            <h1>Explore Opportunities</h1>
+            <p>
+              Curated postings and links to research labs, internships, scholarships, events, and cognitive science guides. To add or update listings, simply edit <code>js/opportunities.js</code>.
+            </p>
+          </div>
+
+          <!-- Search & Category Filter Toolbar -->
+          <div class="resources-toolbar" role="region" aria-label="Filter opportunities">
+            <div class="search-row">
+              <div class="search-box">
+                <label for="opportunity-search" class="sr-only">Search opportunities</label>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  type="search"
+                  id="opportunity-search"
+                  placeholder="Search by keyword, topic, organization, or tag (e.g., neuroscience, remote, scholarship)..."
+                />
+              </div>
+              <span id="results-count" class="results-count" aria-live="polite">Loading opportunities…</span>
+            </div>
+
+            <div class="filter-pills" role="group" aria-label="Filter by category">
+              <button type="button" class="filter-pill active" data-category="All" aria-pressed="true">All</button>
+              <button type="button" class="filter-pill" data-category="Research" aria-pressed="false">Research</button>
+              <button type="button" class="filter-pill" data-category="Internships" aria-pressed="false">Internships</button>
+              <button type="button" class="filter-pill" data-category="Scholarships" aria-pressed="false">Scholarships</button>
+              <button type="button" class="filter-pill" data-category="Programs & Events" aria-pressed="false">Programs &amp; Events</button>
+              <button type="button" class="filter-pill" data-category="Learning & Guides" aria-pressed="false">Learning &amp; Guides</button>
+            </div>
+          </div>
+
+          <!-- Opportunities Grid (Populated from js/opportunities.js) -->
+          <div id="opportunities-grid" class="grid-3">
+            <!-- Cards rendered dynamically by js/main.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Submit / Share an Opportunity Panel -->
+    <section class="section" style="padding-top: 8px;">
+      <div class="container">
+        <div class="glass-panel cta-banner reveal">
+          <span class="eyebrow">Share With the Community</span>
+          <h2>Have an opportunity or resource to list?</h2>
+          <!-- EDITABLE PLACEHOLDER: Link this button to your Google Form, Airtable form, or email -->
+          <p>
+            [Placeholder] Know of an internship, research lab opening, scholarship, or cognitive science event? Link your submission form or email below so visitors can share postings with your community.
+          </p>
+          <div class="cta-actions">
+            <a href="mailto:hello@girlsincogsci.org?subject=Opportunity%20Submission%20for%20Girls%20in%20Cog%20Sci" class="btn btn-primary">
+              ✦ Submit an Opportunity
+            </a>
+            <a href="about.html" class="btn btn-secondary">About Girls in Cog Sci</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/brand-logo-transparent.png" alt="Girls in Cog Sci" />
+          <p>
+            [Placeholder] Empowering girls and young women to explore cognitive science, neuroscience, psychology, and the future of the mind.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About &amp; Impact</a></li>
+            <li><a href="resources.html">Resources &amp; Opportunities</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect (Edit Links)</h4>
+          <ul>
+            <li><a href="mailto:hello@girlsincogsci.org">hello@girlsincogsci.org</a></li>
+            <li><a href="#">Instagram (Add Link)</a></li>
+            <li><a href="#">LinkedIn (Add Link)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; Girls in Cog Sci. All rights reserved.</span>
+        <span>Crafted with lavender, mint &amp; curiosity.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/butterfly-canvas.js"></script>
+  <script src="js/opportunities.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
