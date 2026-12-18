@@ -291,11 +291,21 @@
       <a class="nav-brand" href="index.html" aria-label="Girls in Cog Sci Home">
         <img src="assets/brand-logo-transparent.png" alt="Girls in Cog Sci" />
       </a>
+
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+
       <nav aria-label="Main navigation">
         <ul class="nav-links">
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="resources.html">Resources</a></li>
+          <li><a href="resources.html#opportunities" class="nav-cta">Opportunities →</a></li>
         </ul>
       </nav>
     </div>
@@ -368,6 +378,21 @@
           </div>
         </div>
 
+        <!-- Local-only 1-Click Live Design Sync Banner -->
+        <div id="design-sync-banner" class="content-group hidden" style="background: linear-gradient(135deg, rgba(233, 255, 241, 0.88), rgba(239, 223, 249, 0.88)); border: 1.5px solid var(--purple); margin-bottom: 20px;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;">
+            <div style="flex: 1 1 320px;">
+              <h3 style="margin: 0 0 4px;">Live Website Design Sync</h3>
+              <p style="margin: 0; font-size: 0.9rem;">
+                Push your latest design updates (new 3D butterflies, button-matched header, and layout updates) straight to your live GitHub website in one click — keeps your saved text &amp; opportunities safe.
+              </p>
+            </div>
+            <button type="button" id="sync-design-btn" class="btn btn-primary btn-sm">
+              ⚡ Push Latest Design to Live Site
+            </button>
+          </div>
+        </div>
+
         <div id="dash-status" class="status-banner" role="status"></div>
 
         <div class="admin-tabs" role="tablist">
@@ -414,10 +439,10 @@
                 </div>
                 <div class="field full">
                   <label for="opp-link">Opportunity Link (URL) *</label>
-                  <input type="url" id="opp-link" placeholder="https://..." required />
+                  <input type="text" id="opp-link" placeholder="https://... (or paste any link)" required />
                 </div>
                 <div class="field full">
-                  <label for="opp-tags">Tags (comma-separated)</label>
+                  <label for="opp-tags">Tags (comma-separated, optional)</label>
                   <input type="text" id="opp-tags" placeholder="e.g., High School, Paid, Neuroscience" />
                 </div>
                 <div class="field full">
@@ -433,8 +458,8 @@
               </div>
 
               <div style="display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap;">
-                <button type="submit" id="opp-save-local-btn" class="btn btn-secondary">
-                  + Add to List
+                <button type="submit" id="opp-save-local-btn" class="btn btn-primary">
+                  ✦ Add &amp; Publish Opportunity
                 </button>
                 <button type="button" id="opp-cancel-edit-btn" class="btn btn-ghost hidden">
                   Cancel Edit
@@ -443,18 +468,30 @@
             </form>
           </div>
 
-          <h3 style="margin-top: 24px; margin-bottom: 6px;">Current Opportunities (<span id="opp-count-label">0</span>)</h3>
-          <p style="font-size: 0.9rem; margin-bottom: 12px;">
-            After adding, editing, or deleting items below, click <strong>Publish Opportunities to Live Site</strong>.
-          </p>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; margin-bottom: 12px;">
+            <div>
+              <h3 style="margin: 0 0 4px;">Current Opportunities (<span id="opp-count-label">0</span>)</h3>
+              <p style="font-size: 0.9rem; margin: 0;">
+                Adding, editing, or removing opportunities publishes automatically to your live website.
+              </p>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" id="clear-mock-opps-btn" class="btn btn-secondary btn-sm hidden">
+                Remove All Mock / Placeholder Items
+              </button>
+              <button type="button" id="clear-all-opps-btn" class="btn btn-danger btn-sm hidden">
+                Clear All
+              </button>
+            </div>
+          </div>
           <div id="admin-opp-list" class="admin-opp-list"></div>
 
           <div class="publish-bar">
             <span id="opp-dirty-msg" style="font-weight: 600; font-size: 0.92rem; color: var(--ink-muted);">
               All changes synced with GitHub.
             </span>
-            <button type="button" id="publish-opps-btn" class="btn btn-primary">
-              Publish Opportunities to Live Site
+            <button type="button" id="publish-opps-btn" class="btn btn-secondary btn-sm">
+              Re-Sync Opportunities
             </button>
           </div>
         </div>
