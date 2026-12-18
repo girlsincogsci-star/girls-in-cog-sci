@@ -92,10 +92,31 @@
       .replace(/'/g, '&#39;');
   }
 
+  function normalizeUrl(raw) {
+    const val = String(raw || '').trim();
+    if (!val) return '#';
+    if (/^(https?:\/\/|mailto:|#)/i.test(val)) return val;
+    return 'https://' + val;
+  }
+
   function createOpportunityCard(item) {
     const tagsHtml = (item.tags || [])
       .map((tag) => `<span class="opp-tag">${escapeHtml(tag)}</span>`)
       .join('');
+
+    const deadlineHtml =
+      item.deadline && item.deadline.trim() !== ''
+        ? `<span class="opp-deadline">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            ${escapeHtml(item.deadline)}
+          </span>`
+        : '';
+
+    const locationText =
+      item.location && item.location.trim() !== '' ? escapeHtml(item.location) : '';
 
     return `
       <article class="opportunity-card">
@@ -103,21 +124,15 @@
           <span class="opp-category" data-cat="${escapeHtml(item.category)}">
             ${escapeHtml(item.category)}
           </span>
-          <span class="opp-deadline">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"></circle>
-              <polyline points="12 6 12 12 16 14"></polyline>
-            </svg>
-            ${escapeHtml(item.deadline)}
-          </span>
+          ${deadlineHtml}
         </div>
         <h3 class="opp-title">${escapeHtml(item.title)}</h3>
         <p class="opp-org">${escapeHtml(item.organization)}</p>
         <p class="opp-desc">${escapeHtml(item.description)}</p>
         ${tagsHtml ? `<div class="opp-tags">${tagsHtml}</div>` : ''}
         <div class="opp-footer">
-          <span class="opp-location">${escapeHtml(item.location)}</span>
-          <a class="opp-link" href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer">
+          <span class="opp-location">${locationText}</span>
+          <a class="opp-link" href="${escapeHtml(normalizeUrl(item.link))}" target="_blank" rel="noopener noreferrer">
             View Opportunity
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="7" y1="17" x2="17" y2="7"></line>
@@ -134,7 +149,15 @@
   if (featuredContainer && Array.isArray(window.GICS_OPPORTUNITIES)) {
     const featured = window.GICS_OPPORTUNITIES.filter((o) => o.featured).slice(0, 3);
     const list = featured.length > 0 ? featured : window.GICS_OPPORTUNITIES.slice(0, 3);
-    featuredContainer.innerHTML = list.map(createOpportunityCard).join('');
+    if (list.length === 0) {
+      featuredContainer.innerHTML = `
+        <div class="empty-state" style="grid-column: 1 / -1;">
+          <p style="margin: 0;">New featured opportunities coming soon — check our Resources page for updates!</p>
+        </div>
+      `;
+    } else {
+      featuredContainer.innerHTML = list.map(createOpportunityCard).join('');
+    }
   }
 
   // 5. Resources Page: Render, Search & Filter Opportunities
@@ -149,6 +172,7 @@
 
     function renderOpportunities() {
       const q = searchQuery.trim().toLowerCase();
+      const total = window.GICS_OPPORTUNITIES.length;
       const filtered = window.GICS_OPPORTUNITIES.filter((item) => {
         const matchesCat = activeCategory === 'All' || item.category === activeCategory;
         if (!matchesCat) return false;
@@ -172,12 +196,21 @@
       }
 
       if (filtered.length === 0) {
-        resourcesGrid.innerHTML = `
-          <div class="empty-state" style="grid-column: 1 / -1;">
-            <h3>No matching opportunities found</h3>
-            <p>Try clearing your search or switching to another category filter.</p>
-          </div>
-        `;
+        if (total === 0) {
+          resourcesGrid.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1;">
+              <h3>New opportunities are being added soon</h3>
+              <p style="margin: 0;">Check back shortly for curated research, internship, and scholarship postings!</p>
+            </div>
+          `;
+        } else {
+          resourcesGrid.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1;">
+              <h3>No matching opportunities found</h3>
+              <p style="margin: 0;">Try clearing your search or switching to another category filter.</p>
+            </div>
+          `;
+        }
         return;
       }
 
