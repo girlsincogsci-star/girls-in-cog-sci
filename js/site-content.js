@@ -1,0 +1,48 @@
+/**
+ * Girls in Cog Sci — Editable Site Content
+ * Managed via Owner Admin Dashboard (admin.html)
+ */
+
+window.GICS_CONTENT = {
+  "homeTagline": "Helping reduce the friction of entry into Cognitive Science.",
+  "homeHeroLead": "A student-led community empowering girls and young women to explore cognitive science, neuroscience, psychology, linguistics, and AI. Through providing resources and opportunities we aim to help college students break into Cognitive Science.",
+  "homeWhatWeDoIntro": "We provide resources, opportunities as well as mentorship in regards to Cognitive Science.",
+  "homeCard1Title": "",
+  "homeCard1Body": "",
+  "homeCard2Title": "Community & Mentorship",
+  "homeCard2Body": "Building a supportive network where students ask questions, explore the six different sections of Cog Sci, and connect with peers who share their passion for Cog Sci.",
+  "homeCard3Title": "Opportunities",
+  "homeCard3Body": "Easily find internships, research opportunities as well scholarships in Cog Sci. Access resources to help develop knowledge in Cog Sci.",
+  "aboutStoryP1": "Cognitive Science is a broad field and that encompasses six core principals: Psychology, Neuroscience, Linguistics, Computation & AI, Philosophy and Anthropology.",
+  "aboutStoryP2": "Our goal is to help reduce the friction women typically face when entering technical fields including Cognitive Science.",
+  "aboutVision": "Girls in Cog Sci aims to reduce this friction through providing resources, opportunities as well mentorship to raise awareness as well as help more girls and women access the field of Cog Sci.",
+  "aboutQuote": "",
+  "aboutQuoteAuthor": "",
+  "aboutImpactIntro": "Helping girls and young women in college break the barrier of getting into Cog Sci. By providing resources and opportunities to gain experience as well as knowledge we aim to reduce the friction and raise awareness of Cog Sci.",
+  "aboutImpact1Title": "Providing Resources to Learn",
+  "aboutImpact1Body": "Cognitive Science is an interdisiplinary study which encompasses six different fields. By providing, access to courses, lectures as well as mentorship we aim to reduce that gap in knowledge and help students explore Cog Sci in depth.",
+  "aboutImpact2Title": "Opening Doors to Opportunities",
+  "aboutImpact2Body": "We provide opportunities such as research with current PHd as well as verifies internships and scholarships to ensure that students as able to find them easily.",
+  "aboutImpact3Title": "Creating a Community",
+  "aboutImpact3Body": "Through our resources and opportunities we aim to destigmatize the barrier of learning Cog Sci for as many young women as possible.",
+  "aboutMemberQuote1": "",
+  "aboutMemberAuthor1": "",
+  "aboutMemberQuote2": "",
+  "aboutMemberAuthor2": "",
+  "team1Role": "",
+  "team1Name": "[Name]",
+  "team1Bio": "",
+  "team2Role": "",
+  "team2Name": "",
+  "team2Bio": "",
+  "team3Role": "",
+  "team3Name": "",
+  "team3Bio": "",
+  "resourcesIntro": "Curated postings and links to research labs, internships, scholarships, events, and cognitive science guides.",
+  "resourcesSubmitBody": "",
+  "resourcesSubmitUrl": "",
+  "footerBio": "Empowering girls and young women in college to explore computation, AI, neuroscience, psychology, and etc to break the barrier of exploring Cog Sci .",
+  "contactEmail": "girlsincogsci@gmail.com",
+  "instagramUrl": "@girlsincogsci",
+  "linkedinUrl": ""
+};
